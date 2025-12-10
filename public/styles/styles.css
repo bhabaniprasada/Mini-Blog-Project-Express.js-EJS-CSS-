@@ -1,0 +1,118 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f7f9fc;
+}
+
+/* create post section */
+
+.heading h1 {
+  color: #1f2937;
+  text-align: center;
+}
+
+.heading p {
+  color: #6b7280;
+  text-align: center;
+  margin-top: -20px;
+}
+
+.create {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+}
+
+.create input,
+.create textarea {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+
+.create button {
+  background: #2563eb;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.create button:hover {
+  background: #1e40af;
+}
+
+/*posts list section*/
+
+.posts h2 {
+  color: #1f2937;
+  text-align: center;
+}
+
+.container2 {
+  display: flex;
+  flex-direction: column; /* Stacks cleanly for now */
+  gap: 16px;
+  align-items: center;
+}
+
+.post-card {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  width: 100%;
+  max-width: 30rem;
+}
+
+.post-card .actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.post-card .actions button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.post-card .actions button:hover {
+  background: #1e40af;
+}
+
+.post-card h3 {
+  margin-bottom: 12px;
+}
+
+.post-card h3 a {
+  display: inline-block;
+  color: #1f2937;
+  text-decoration: none;
+  background-color: #bae6fd;
+  border-radius: 10px;
+  padding: 10px;
+  border: 2px solid #d1d5db;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.post-card h3 a:hover {
+  background: #94ccea;
+}
+
+@media (max-width: 768px) {
+  .post-card {
+    max-width: 80%; /* full width on tablet/mobile */
+    min-width: auto;
+  }
+}
