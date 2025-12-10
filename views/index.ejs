@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Blog</title>
+    <link rel="stylesheet" href="/styles/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="container">
+      <!--header section-->
+      <section class="heading">
+        <header>
+          <h1>My Blog</h1>
+          <p>A simple place to write and share your thoughts.........</p>
+        </header>
+      </section>
+      <!--create post section-->
+      <section class="create">
+        <h2>Create New Post</h2>
+        <form action="/create-post" method="post">
+          <input type="text" name="title" placeholder="Post Title" required />
+          <textarea
+            name="content"
+            placeholder="Write your own content here........"
+            rows="4"
+            required
+          ></textarea>
+          <button type="submit">Create Post</button>
+        </form>
+      </section>
+      <hr />
+      <!--posts list section-->
+      <section class="posts">
+        <%if(posts.length >= 1){%>
+        <h2>All posts</h2>
+        <div class="container2">
+          <%posts.forEach(post => {%>
+          <article class="post-card">
+            <h3>
+              <a href="/post/<%=post.id%>"><%=post.title%></a>
+            </h3>
+            <div class="actions">
+              <form
+                action="/edit-post/<%= post.id %>"
+                method="get"
+                style="display: inline"
+              >
+                <button>Edit</button>
+              </form>
+              <form
+                action="/delete-post/<%= post.id %>"
+                method="post"
+                style="display: inline"
+              >
+                <button>Delete</button>
+              </form>
+            </div>
+          </article>
+          <%})%>
+        </div>
+      </section>
+      <%}%>
+    </main>
+  </body>
+</html>
